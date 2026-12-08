@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sky, Right Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111;
+    --dim: rgba(17, 17, 17, .75);
+    --field: rgba(255, 255, 255, .18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0b1024;
+    color: var(--ink);
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 15px;
+    overflow: hidden;
+    transition: color 1.5s;
+  }
+
+  #sky {
+    position: fixed; inset: 0;
+    background: linear-gradient(180deg, var(--c0), var(--c1) 55%, var(--c2));
+  }
+  #glow {
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse 70% 45% at var(--gx, 50%) 100%, var(--glow, transparent), transparent 70%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  #grain {
+    position: fixed; inset: 0;
+    opacity: .55;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 2.2 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  #flash {
+    position: fixed; inset: 0; background: #dfe6ff; opacity: 0; pointer-events: none;
+  }
+  #flash.go { animation: flash 900ms ease-out; }
+  @keyframes flash { 0% {opacity: 0} 6% {opacity: .55} 14% {opacity: .05} 22% {opacity: .35} 100% {opacity: 0} }
+
+  #search {
+    position: fixed; top: 32px; left: 32px;
+    width: min(320px, calc(100vw - 64px));
+    z-index: 10;
+  }
+  #city {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: transparent;
+    border: 0; outline: 0;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: background .25s, box-shadow .25s;
+  }
+  #city::placeholder { color: var(--ink); opacity: 1; transition: opacity .25s; }
+  #city:hover, #city:focus {
+    background: var(--field);
+    box-shadow: 0 1px 8px rgba(0,0,0,.08);
+  }
+  #city:focus { background: rgba(255,255,255,.28); cursor: text; }
+  #city:focus::placeholder { opacity: .5; }
+  #status { margin: 6px 0 0 14px; font-size: 12px; color: var(--dim); min-height: 1em; }
+
+  #centre {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 20px;
+    text-align: center;
+    pointer-events: none;
+  }
+  #coords { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+  #weather, #allskies {
+    position: fixed; bottom: 22px;
+    line-height: 1.4;
+  }
+  #weather { left: 46px; right: 160px; }
+  #allskies {
+    right: 46px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  #allskies:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 600px) {
+    #search { top: 12px; left: 6px; width: calc(100vw - 12px); }
+    #weather { left: 20px; right: 20px; bottom: 52px; }
+    #allskies { left: 20px; right: auto; bottom: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+<div id="glow"></div>
+<div id="flash"></div>
+<div id="grain"></div>
+
+<form id="search" autocomplete="off">
+  <input id="city" placeholder="Another City..." aria-label="Search for a city">
+  <div id="status"></div>
+</form>
+
+<div id="centre">
+  <div id="time">&nbsp;</div>
+  <div id="coords">&nbsp;</div>
+  <div id="place">&nbsp;</div>
+</div>
+
+<div id="weather">&nbsp;</div>
+
+<a id="allskies" href="skies.html">All Skies</a>
+
+<script src="sky.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
